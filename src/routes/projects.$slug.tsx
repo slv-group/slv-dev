@@ -155,22 +155,28 @@ export const Route = createFileRoute("/projects/$slug")({
     const reraText = p?.reraNumber && /^P\d/.test(p.reraNumber) ? "AP RERA registered" : "";
     const unit = p?.areaUnit === "sq yd" || p?.category === "Plots" ? "sq yd" : "sq ft";
     const description = p
-      ? [
-          `${p.name}: ${[kind, place && `in ${place}`].filter(Boolean).join(" ")} by SLV Group.`,
-          `${[statusText, reraText].filter(Boolean).join(", ")}.`,
-          p.sqftFrom ? `From ${p.sqftFrom.toLocaleString("en-IN")} ${unit}.` : "",
-          "See photos, floor plans & amenities, and book a free site visit.",
-          "View photos, floor plans & book a site visit.",
-        ]
-          .filter(Boolean)
-          .reduce<string>((acc, part, i, all) => {
-            // the last two parts are alternative CTAs: use the long one if it fits, else the short
-            if (i === all.length - 1 && acc.includes("free site visit")) return acc;
-            const next = `${acc} ${part}`.trim().replace(/\s+/g, " ");
-            if (next.length <= 160) return next;
-            // a very long first sentence: trim it at a word boundary rather than drop it
-            return acc || `${next.slice(0, 157).replace(/\s+\S*$/, "")}…`;
-          }, "")
+      ? (() => {
+          const lead = `${p.name}: ${[kind, place && `in ${place}`].filter(Boolean).join(" ")} by SLV Group.`;
+          const status = `${[statusText, reraText].filter(Boolean).join(", ")}.`;
+          const size = p.sqftFrom ? `From ${p.sqftFrom.toLocaleString("en-IN")} ${unit}.` : "";
+          const ctas = [
+            "See photos, floor plans & amenities, and book a free site visit.",
+            "See photos & floor plans, and book a site visit.",
+            "Book a free site visit.",
+          ];
+          // Most informative snippet that fits in ~160 characters; the call to action
+          // matters more for clicks than the size, so it's kept before size is.
+          const candidates = [
+            ...ctas.map((c) => [lead, status, size, c]),
+            ...ctas.map((c) => [lead, status, c]),
+            [lead, status, size],
+            [lead, status],
+          ].map((parts) => parts.filter(Boolean).join(" ").replace(/\s+/g, " "));
+          const fit = candidates.find((c) => c.length <= 160);
+          return (
+            fit ?? `${candidates[candidates.length - 1].slice(0, 157).replace(/\s+\S*$/, "")}…`
+          );
+        })()
       : "Residential development by SLV Group in Vijayawada & Amaravati region.";
 
     return {
