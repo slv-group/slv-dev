@@ -39,7 +39,9 @@ export const Route = createFileRoute("/workshop")({
           "Learn on-site with SLV Group. Practical workshops on structural engineering, sustainable architecture, and construction management.",
       },
       { property: "og:url", content: "https://www.slvgroup.co.in/workshop" },
-      { property: "og:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { property: "og:image", content: "https://www.slvgroup.co.in/og/workshop.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Technical Workshops — SLV Group" },
@@ -47,7 +49,7 @@ export const Route = createFileRoute("/workshop")({
         name: "twitter:description",
         content: "Practical workshops on design, construction, and materials with SLV Group.",
       },
-      { name: "twitter:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/workshop.jpg" },
     ],
     links: [
       {

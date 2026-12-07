@@ -23,6 +23,7 @@ import { PropertyCard } from "@/components/PropertyCard";
 import { Reveal } from "@/components/Reveal";
 import { testimonials, mapSupabaseToProject } from "@/data/projects";
 import { supabase } from "@/integrations/supabase/client";
+import { withRetry } from "@/lib/supabase-retry";
 import { SOCIAL_LINKS, hasSocialUrl } from "@/lib/social";
 import { formatLocationCity } from "@/lib/country-codes";
 import aboutImage from "@/assets/homepage1.jpg";
@@ -35,7 +36,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Discover premier residential gated communities, open plots, and luxury developments across Vijayawada, Guntur, and the Amaravati capital region by SLV Group.",
+          "SLV Group, Vijayawada real estate developer since 2007: apartments, villas, gated communities and plots in Vijayawada, Amaravati and Gannavaram.",
       },
       { property: "og:site_name", content: "SLV Group" },
       { property: "og:title", content: "SLV Group — Leading Real Estate Developers" },
@@ -45,7 +46,9 @@ export const Route = createFileRoute("/")({
           "Premier plotted layouts, luxury villas, and residential developments across the Vijayawada and Amaravati capital region.",
       },
       { property: "og:url", content: "https://www.slvgroup.co.in" },
-      { property: "og:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { property: "og:image", content: "https://www.slvgroup.co.in/og/default.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "SLV Group — Leading Real Estate Developers" },
       {
@@ -53,7 +56,7 @@ export const Route = createFileRoute("/")({
         content:
           "Premier plotted layouts, luxury villas, and residential developments across the Vijayawada and Amaravati capital region.",
       },
-      { name: "twitter:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/default.jpg" },
     ],
     links: [
       {
@@ -63,12 +66,14 @@ export const Route = createFileRoute("/")({
     ],
   }),
   loader: async () => {
-    const { data, error } = await supabase
-      .from("projects")
-      .select("*")
-      .eq("is_published", true)
-      .eq("status", "Ongoing")
-      .order("sort_order", { ascending: true });
+    const { data, error } = await withRetry(() =>
+      supabase
+        .from("projects")
+        .select("*")
+        .eq("is_published", true)
+        .eq("status", "Ongoing")
+        .order("sort_order", { ascending: true }),
+    );
 
     if (error) {
       console.error("[HomeLoader] Failed to fetch ongoing projects:", error);

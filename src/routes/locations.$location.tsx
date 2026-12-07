@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { PropertyCard } from "@/components/PropertyCard";
 import { supabase } from "@/integrations/supabase/client";
+import { withRetry, DataUnavailableError } from "@/lib/supabase-retry";
 import {
   projects as staticProjects,
   mapSupabaseToProject,
@@ -18,11 +19,14 @@ export const Route = createFileRoute("/locations/$location")({
     const page = getLocationPage(params.location);
     if (!page) throw notFound();
 
-    const { data } = await supabase
-      .from("projects")
-      .select("*")
-      .eq("is_published", true)
-      .order("sort_order", { ascending: true });
+    const { data, error } = await withRetry(() =>
+      supabase
+        .from("projects")
+        .select("*")
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true }),
+    );
+    if (error) throw new DataUnavailableError("Projects");
 
     const all: Project[] =
       data && data.length > 0 ? data.map(mapSupabaseToProject) : [...staticProjects];
@@ -44,10 +48,13 @@ export const Route = createFileRoute("/locations/$location")({
         { property: "og:title", content: page.title },
         { property: "og:description", content: page.description },
         { property: "og:url", content: url },
-        { property: "og:image", content: `${SITE_URL}/slv-logo.png` },
+        { property: "og:image", content: `${SITE_URL}/og/loc-${page.slug}.jpg` },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: page.title },
         { name: "twitter:description", content: page.description },
+        { name: "twitter:image", content: `${SITE_URL}/og/loc-${page.slug}.jpg` },
       ],
       links: [{ rel: "canonical", href: url }],
     };

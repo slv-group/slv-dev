@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
+import { SITE_URL, jsonLd } from "@/lib/seo";
 
 import heroImage from "@/assets/about_slv.jpg";
 import chairmanImage from "@/assets/leader.jpg";
@@ -46,7 +47,7 @@ export const Route = createFileRoute("/management")({
       { property: "og:url", content: "https://www.slvgroup.co.in/management" },
       {
         property: "og:image",
-        content: "https://www.slvgroup.co.in/slv-logo.png",
+        content: "https://www.slvgroup.co.in/og/management.jpg",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Leadership & Management — SLV Group" },
@@ -55,7 +56,7 @@ export const Route = createFileRoute("/management")({
         content:
           "Discover the leadership vision, management philosophy, and values behind SLV Group.",
       },
-      { name: "twitter:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/management.jpg" },
     ],
     links: [
       {
@@ -311,9 +312,24 @@ function LeadershipProfile({
   );
 }
 
+const CHAIRMAN_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${SITE_URL}/management#chairman`,
+  name: "Penmetsa Srinivasa Raju",
+  alternateName: "Sri Penmetsa Srinivasa Raju",
+  jobTitle: "Chairman & Managing Director",
+  url: `${SITE_URL}/management`,
+  worksFor: { "@id": `${SITE_URL}/#organization` },
+};
+
 function ManagementPage() {
   return (
     <main className="overflow-hidden bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(CHAIRMAN_JSON_LD) }}
+      />
       {/* =========================================================
           HERO
       ========================================================== */}

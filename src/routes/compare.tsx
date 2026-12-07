@@ -9,6 +9,7 @@ import {
 } from "@/data/projects";
 import { formatLocationCity } from "@/lib/country-codes";
 import { supabase } from "@/integrations/supabase/client";
+import { withRetry } from "@/lib/supabase-retry";
 
 export const Route = createFileRoute("/compare")({
   head: () => ({
@@ -25,11 +26,13 @@ export const Route = createFileRoute("/compare")({
     links: [{ rel: "canonical", href: "https://www.slvgroup.co.in/compare" }],
   }),
   loader: async () => {
-    const { data } = await supabase
-      .from("projects")
-      .select("*")
-      .eq("is_published", true)
-      .order("sort_order", { ascending: true });
+    const { data } = await withRetry(() =>
+      supabase
+        .from("projects")
+        .select("*")
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true }),
+    );
 
     const allProjects: Project[] =
       data && data.length > 0 ? data.map(mapSupabaseToProject) : [...staticProjects];

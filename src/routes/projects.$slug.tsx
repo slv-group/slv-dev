@@ -26,6 +26,8 @@ import {
 } from "@/data/projects";
 import { formatLocationCity } from "@/lib/country-codes";
 import { supabase } from "@/integrations/supabase/client";
+import { withRetry, DataUnavailableError } from "@/lib/supabase-retry";
+import { faqJsonLd, jsonLd } from "@/lib/seo";
 import { SiteVisitModal } from "@/components/SiteVisitModal";
 import { useStore } from "@/store/useStore";
 import { cn } from "@/lib/utils";
@@ -52,23 +54,25 @@ export const Route = createFileRoute("/projects/$slug")({
       .map((s) => `slug.eq.${s}`)
       .join(",");
 
-    const { data, error } = await supabase
-      .from("projects")
-      .select("*")
-      .or(orCondition)
-      .maybeSingle();
+    const { data, error } = await withRetry(() =>
+      supabase.from("projects").select("*").or(orCondition).maybeSingle(),
+    );
     if (error) {
+      // The database didn't answer even after retries. Don't fall back to the built-in
+      // copy here: it can be out of date, and a cached/indexed stale page (wrong status,
+      // sizes, missing RERA) is worse than a short-lived error page that Google retries.
       console.warn(
         `[projects.$slug] Supabase query error for slug '${params.slug}':`,
-        error.message,
+        (error as { message?: string }).message,
       );
+      throw new DataUnavailableError("Project details");
     }
 
     let project: Project | undefined;
     if (data) {
       project = mapSupabaseToProject(data);
     } else {
-      // Fallback to static data only if not in database
+      // Built-in data only for projects that genuinely aren't in the database
       project = staticProjects.find((p) => slugVariants.has(p.slug));
     }
 
@@ -85,7 +89,9 @@ export const Route = createFileRoute("/projects/$slug")({
     }
 
     // Get recommended projects: query published DB projects first, fallback to static
-    const { data: moreData } = await supabase.from("projects").select("*").eq("is_published", true);
+    const { data: moreData } = await withRetry(() =>
+      supabase.from("projects").select("*").eq("is_published", true),
+    );
 
     let candidates: Project[] = [];
     if (moreData && moreData.length > 0) {
@@ -136,27 +142,36 @@ export const Route = createFileRoute("/projects/$slug")({
       ? (titleOptions.find((t) => t.length <= 60) ?? titleOptions[titleOptions.length - 1])
       : "Project — SLV Group";
 
-    const summary = p
+    // Search-result snippet: what it is, where, status/approval, then a call to action.
+    // Parts are added in priority order and skipped if they'd push past ~160 characters,
+    // so the call to action survives instead of being cut off mid-sentence.
+    const statusText = p
+      ? p.status === "Ongoing"
+        ? "Under construction"
+        : p.status === "Completed"
+          ? "Completed project"
+          : "Upcoming launch"
+      : "";
+    const reraText = p?.reraNumber && /^P\d/.test(p.reraNumber) ? "AP RERA registered" : "";
+    const unit = p?.areaUnit === "sq yd" || p?.category === "Plots" ? "sq yd" : "sq ft";
+    const description = p
       ? [
-          `${p.name} by SLV Group${place ? ` in ${place}` : ""}.`,
-          [
-            kind,
-            p.sqftFrom ? `from ${p.sqftFrom.toLocaleString("en-IN")} sq ft` : "",
-            p.reraNumber && /^P\d/.test(p.reraNumber) ? `RERA ${p.reraNumber}` : "",
-          ]
-            .filter(Boolean)
-            .join(", ")
-            .replace(/^(.+)$/, "$1."),
-          p.status ? `${p.status} project.` : "",
-          p.tagline || "",
+          `${p.name}: ${[kind, place && `in ${place}`].filter(Boolean).join(" ")} by SLV Group.`,
+          `${[statusText, reraText].filter(Boolean).join(", ")}.`,
+          p.sqftFrom ? `From ${p.sqftFrom.toLocaleString("en-IN")} ${unit}.` : "",
+          "See photos, floor plans & amenities, and book a free site visit.",
+          "View photos, floor plans & book a site visit.",
         ]
           .filter(Boolean)
-          .join(" ")
-          .replace(/\s+/g, " ")
+          .reduce<string>((acc, part, i, all) => {
+            // the last two parts are alternative CTAs: use the long one if it fits, else the short
+            if (i === all.length - 1 && acc.includes("free site visit")) return acc;
+            const next = `${acc} ${part}`.trim().replace(/\s+/g, " ");
+            if (next.length <= 160) return next;
+            // a very long first sentence: trim it at a word boundary rather than drop it
+            return acc || `${next.slice(0, 157).replace(/\s+\S*$/, "")}…`;
+          }, "")
       : "Residential development by SLV Group in Vijayawada & Amaravati region.";
-    // Keep descriptions within ~160 characters so Google doesn't truncate mid-word
-    const description =
-      summary.length > 160 ? `${summary.slice(0, 157).replace(/\s+\S*$/, "")}…` : summary;
 
     return {
       meta: [
@@ -226,6 +241,11 @@ function projectJsonLd(project: Project) {
     addressRegion: "Andhra Pradesh",
     addressCountry: "IN",
   };
+  // People also search the older spelling ("SLV Amaravathi Grand 3") — tell search engines
+  // it's the same project without showing a second spelling on the page.
+  const alternateName = /Amaravati/.test(project.name)
+    ? [project.name.replace(/Amaravati/g, "Amaravathi")]
+    : undefined;
   const amenities = project.amenities
     .map((a) => (typeof a === "string" ? a : a?.name))
     .filter(Boolean)
@@ -240,6 +260,7 @@ function projectJsonLd(project: Project) {
         "@id": `${url}#listing`,
         url,
         name: project.name,
+        ...(alternateName ? { alternateName } : {}),
         description: (project.description || project.tagline || "").slice(0, 500),
         image: images,
         ...(project.reraNumber ? { identifier: project.reraNumber } : {}),
@@ -250,6 +271,7 @@ function projectJsonLd(project: Project) {
         "@type": placeType,
         "@id": `${url}#property`,
         name: project.name,
+        ...(alternateName ? { alternateName } : {}),
         url,
         image: images[0],
         address,
@@ -282,6 +304,87 @@ function projectJsonLd(project: Project) {
   };
 }
 
+/**
+ * Question/answer pairs for the project FAQ section and its FAQPage schema.
+ * Built only from the project's own data, so every answer stays true when an admin
+ * edits the project; questions without data (no RERA number, no amenities) are skipped.
+ */
+function projectFaqs(project: Project): { q: string; a: string }[] {
+  const place = formatLocationCity(project.location, project.city);
+  const unit = project.areaUnit === "sq yd" || project.category === "Plots" ? "sq yd" : "sq ft";
+  const faqs: { q: string; a: string }[] = [];
+
+  const nearby = project.proximity
+    .filter((p) => p.label && p.distance)
+    .slice(0, 4)
+    .map((p) => `${p.label} (${p.distance})`);
+  faqs.push({
+    q: `Where is ${project.name} located?`,
+    a: `${project.name} is in ${place}, Andhra Pradesh.${nearby.length ? ` Nearby: ${nearby.join(", ")}.` : ""}`,
+  });
+
+  const beds = project.bedrooms && project.bedrooms !== "N/A" ? project.bedrooms : "";
+  if (beds || project.sqftFrom) {
+    const size =
+      project.sqftFrom && project.sqftTo && project.sqftTo > project.sqftFrom
+        ? `from ${project.sqftFrom.toLocaleString("en-IN")} to ${project.sqftTo.toLocaleString("en-IN")} ${unit}`
+        : project.sqftFrom
+          ? `from ${project.sqftFrom.toLocaleString("en-IN")} ${unit}`
+          : "";
+    faqs.push({
+      q: `What configurations are available at ${project.name}?`,
+      a: `${project.name} offers ${[beds, project.category].filter(Boolean).join(" ")}${size ? `, ${size}` : ""}. See the Floor Plans tab for each layout.`,
+    });
+  }
+
+  if (project.reraNumber) {
+    faqs.push(
+      /^P\d/.test(project.reraNumber)
+        ? {
+            q: `Is ${project.name} RERA approved?`,
+            a: `Yes. ${project.name} is registered with AP RERA, registration number ${project.reraNumber}.`,
+          }
+        : {
+            q: `Is ${project.name} approved?`,
+            a: `Yes. ${project.name} has approval number ${project.reraNumber}.`,
+          },
+    );
+  }
+
+  faqs.push({
+    q: `What is the current status of ${project.name}?`,
+    a:
+      project.status === "Ongoing"
+        ? `${project.name} is under construction. Book a site visit to see the progress and available units.`
+        : project.status === "Completed"
+          ? `${project.name} is a completed project by SLV Group.`
+          : `${project.name} is an upcoming SLV Group project. Register your interest to get launch details first.`,
+  });
+
+  const amenityNames = project.amenities
+    .map((a) => (typeof a === "string" ? a : a?.name))
+    .filter((a): a is string => !!a)
+    .slice(0, 8);
+  if (amenityNames.length) {
+    faqs.push({
+      q: `What amenities does ${project.name} have?`,
+      a: `Amenities include ${amenityNames.join(", ")}. See the Amenities & Specs tab for the full list.`,
+    });
+  }
+
+  faqs.push({
+    q: `What is the price of ${project.name}?`,
+    a: `Prices are shared on request. Call +91 98595 95939 or book a site visit to get the latest price list for ${project.name}.`,
+  });
+
+  faqs.push({
+    q: `How can I visit ${project.name}?`,
+    a: `Book a free site visit on this page or call +91 98595 95939. The SLV Group office is at SLV Tummala Complex, Gunadala, Inner Ring Road, Vijayawada.`,
+  });
+
+  return faqs;
+}
+
 const tabs = ["Overview", "Amenities & Specs", "Floor Plans"] as const;
 
 function ProjectDetails() {
@@ -294,6 +397,7 @@ function ProjectDetails() {
   const [showBrochure, setShowBrochure] = useState(false);
 
   const wished = isWishlisted(project.id);
+  const faqs = projectFaqs(project);
   const displayBedrooms =
     (project.name?.toLowerCase().includes("green grandeur") ||
       project.slug === "slv-green-grandeur") &&
@@ -331,7 +435,11 @@ function ProjectDetails() {
     <div className="pt-20 sm:pt-24">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project)) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(projectJsonLd(project)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd(faqs)) }}
       />
       {/* ════════════════════════════════════════════════
           GALLERY — Cinematic Hero + Thumbnail Strip
@@ -905,6 +1013,35 @@ function ProjectDetails() {
           )}
         </div>
       </div>
+
+      {/* ═══════ FAQ (also published as FAQPage schema) ═══════ */}
+      <section
+        aria-labelledby="project-faq-heading"
+        className="mx-auto w-full max-w-7xl px-4 pt-14 sm:px-6 sm:pt-20 lg:px-8"
+      >
+        <h2
+          id="project-faq-heading"
+          className="font-display text-2xl font-semibold text-foreground"
+        >
+          {project.name} — FAQs
+        </h2>
+        <div className="mt-6 grid gap-3 lg:grid-cols-2">
+          {faqs.map((f) => (
+            <details key={f.q} className="group rounded-2xl bg-card p-5 neu-sm">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-3 font-medium text-foreground">
+                <h3 className="text-base font-medium">{f.q}</h3>
+                <span
+                  aria-hidden
+                  className="mt-0.5 shrink-0 text-gold transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
       {/* ═══════ Related ═══════ */}
       {moreProjects.length > 0 && (

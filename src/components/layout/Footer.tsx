@@ -4,6 +4,7 @@ import slvLogo from "@/assets/SLV_Group_Logo.png";
 
 import { SOCIAL_LINKS, hasSocialUrl, type SocialLinkInfo } from "@/lib/social";
 import { LOCATION_PAGES } from "@/data/locations";
+import { visiblePosts } from "@/data/blog";
 
 const socialLinks: SocialLinkInfo[] = [
   SOCIAL_LINKS.facebook,
@@ -36,6 +37,8 @@ const buyersGuide = [
   { label: "Buyer's Guide Overview", to: "/buyers-guide" },
   { label: "EMI Calculator", to: "/emi-calculator" },
   { label: "FAQ'S", to: "/faq" },
+  // Linked only once at least one post is visible on this build
+  ...(visiblePosts().length ? [{ label: "Blog & Area Guides", to: "/blog" }] : []),
 ];
 
 const message = encodeURIComponent(

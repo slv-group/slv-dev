@@ -18,7 +18,9 @@ export const Route = createFileRoute("/architect-consultant-registration")({
         property: "og:url",
         content: "https://www.slvgroup.co.in/architect-consultant-registration",
       },
-      { property: "og:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { property: "og:image", content: "https://www.slvgroup.co.in/og/registration.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
     ],
     links: [
       { rel: "canonical", href: "https://www.slvgroup.co.in/architect-consultant-registration" },

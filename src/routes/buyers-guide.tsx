@@ -20,14 +20,16 @@ export const Route = createFileRoute("/buyers-guide")({
         content: "A step-by-step guide to buying property and open plots with confidence.",
       },
       { property: "og:url", content: "https://www.slvgroup.co.in/buyers-guide" },
-      { property: "og:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { property: "og:image", content: "https://www.slvgroup.co.in/og/buyers-guide.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Home Buyer's Guide — SLV Group" },
       {
         name: "twitter:description",
         content: "A step-by-step guide to buying property and open plots with confidence.",
       },
-      { name: "twitter:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/buyers-guide.jpg" },
     ],
     links: [
       {

@@ -49,14 +49,16 @@ export const Route = createFileRoute("/about")({
           "20+ years of building trusted communities and residential landmarks across Andhra Pradesh.",
       },
       { property: "og:url", content: "https://www.slvgroup.co.in/about" },
-      { property: "og:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { property: "og:image", content: "https://www.slvgroup.co.in/og/about.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "About SLV Group" },
       {
         name: "twitter:description",
         content: "20+ years of building trusted communities across Andhra Pradesh.",
       },
-      { name: "twitter:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/about.jpg" },
     ],
     links: [
       {

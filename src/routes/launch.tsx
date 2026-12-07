@@ -26,7 +26,9 @@ export const Route = createFileRoute("/launch")({
         content:
           "01 NOV 2026 — Celebrating 20 Years of Excellence. Explore SLV Group's landmark residential gated communities and plotted developments.",
       },
-      { property: "og:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { property: "og:image", content: "https://www.slvgroup.co.in/og/launch.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       // One-off launch animation page: keep it out of search results.
       { name: "robots", content: "noindex, follow" },
     ],

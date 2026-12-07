@@ -100,7 +100,7 @@ export const Route = createFileRoute("/csr")({
       { property: "og:url", content: "https://www.slvgroup.co.in/csr" },
       {
         property: "og:image",
-        content: "https://www.slvgroup.co.in/slv-logo.png",
+        content: "https://www.slvgroup.co.in/og/csr.jpg",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "CSR & Community Initiatives — SLV Group" },
@@ -108,7 +108,7 @@ export const Route = createFileRoute("/csr")({
         name: "twitter:description",
         content: "Explore SLV Group's social-impact initiatives and community programs.",
       },
-      { name: "twitter:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/csr.jpg" },
     ],
     links: [
       {

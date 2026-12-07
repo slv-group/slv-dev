@@ -54,7 +54,7 @@ export const Route = createFileRoute("/awards")({
       { property: "og:url", content: "https://www.slvgroup.co.in/awards" },
       {
         property: "og:image",
-        content: "https://www.slvgroup.co.in/slv-logo.png",
+        content: "https://www.slvgroup.co.in/og/awards.jpg",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Awards & Recognition — SLV Group" },
@@ -62,7 +62,7 @@ export const Route = createFileRoute("/awards")({
         name: "twitter:description",
         content: "Recognition earned by SLV Group and its leadership.",
       },
-      { name: "twitter:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/awards.jpg" },
     ],
     links: [
       {

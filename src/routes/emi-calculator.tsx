@@ -20,7 +20,9 @@ export const Route = createFileRoute("/emi-calculator")({
           "Estimate your monthly EMI, interest, and total payable amount with our interactive calculator.",
       },
       { property: "og:url", content: "https://www.slvgroup.co.in/emi-calculator" },
-      { property: "og:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { property: "og:image", content: "https://www.slvgroup.co.in/og/emi-calculator.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Home Loan EMI Calculator — SLV Group" },
       {
@@ -28,7 +30,7 @@ export const Route = createFileRoute("/emi-calculator")({
         content:
           "Estimate your monthly EMI, interest, and total payable amount with our interactive calculator.",
       },
-      { name: "twitter:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/emi-calculator.jpg" },
     ],
     links: [
       {
