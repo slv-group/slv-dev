@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, Phone, Crown, ChevronDown, ArrowUpRight, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 import slvLogo from "@/assets/SLV_Group_Logo.png";
+import slvLogoLight from "@/assets/SLV_Group_Logo_light.png";
 
 const ourStoryLinks = [
   { label: "About Us", to: "/about" },
@@ -236,13 +237,12 @@ export function Navbar() {
         >
           <span
             className={
-              // White badge: the logo's black "Group" text needs a light background
-              // over the dark hero as well as on the scrolled (light) bar
-              "flex items-center justify-center rounded-xl bg-white px-2.5 py-1 shadow-sm transition-all duration-300"
+              "flex items-center justify-center rounded-xl p-1.5 transition-all duration-300"
             }
           >
             <img
-              src={slvLogo}
+              // White "Group" text over the dark hero; dark text once the bar turns light
+              src={scrolled ? slvLogo : slvLogoLight}
               alt="SLV Group"
               className="h-9 w-auto sm:h-10 md:h-11 object-contain transition-all duration-300 group-hover:scale-105 "
             />
