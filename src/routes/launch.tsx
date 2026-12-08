@@ -572,7 +572,7 @@ export function LaunchPage() {
           <div className="slv-logo-halo absolute inset-0 rounded-full blur-2xl" />
           <div className="relative p-3.5 sm:p-4 rounded-2xl bg-gradient-to-b from-white/10 to-transparent border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.85)] backdrop-blur-md">
             <img
-              src="/slv-logo.png"
+              src="/slv-icon.png"
               alt="SLV Group Emblem"
               className="slv-logo-img w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain drop-shadow-[0_8px_30px_rgba(201,168,76,0.5)] transition-all duration-700"
               loading="eager"

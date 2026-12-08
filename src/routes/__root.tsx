@@ -180,8 +180,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "icon",
         type: "image/png",
-        href: "/slv-logo.png",
+        href: "/slv-icon.png",
       },
+      { rel: "apple-touch-icon", href: "/slv-icon.png" },
       {
         rel: "icon",
         type: "image/x-icon",
