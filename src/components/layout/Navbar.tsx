@@ -236,13 +236,15 @@ export function Navbar() {
         >
           <span
             className={
-              "flex items-center justify-center rounded-xl p-1.5 transition-all duration-300"
+              // White badge: the logo's black "Group" text needs a light background
+              // over the dark hero as well as on the scrolled (light) bar
+              "flex items-center justify-center rounded-xl bg-white px-2.5 py-1 shadow-sm transition-all duration-300"
             }
           >
             <img
               src={slvLogo}
               alt="SLV Group"
-              className="h-9 w-auto sm:h-10 md:h-11 object-contain transition-all duration-300 group-hover:scale-105 drop-shadow-[0_2px_10px_rgba(201,168,76,0.3)]"
+              className="h-9 w-auto sm:h-10 md:h-11 object-contain transition-all duration-300 group-hover:scale-105 "
             />
           </span>
         </Link>

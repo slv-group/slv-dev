@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { withRetry } from "@/lib/supabase-retry";
 import { mapSupabaseToProject, projects as staticProjects } from "@/data/projects";
 import { PropertyCard } from "@/components/PropertyCard";
 import { MapPin, ArrowRight } from "lucide-react";
@@ -22,7 +23,9 @@ export const Route = createFileRoute("/site-visit")({
           "Schedule a guided site visit to SLV Group's premier residential communities and plotted developments.",
       },
       { property: "og:url", content: "https://www.slvgroup.co.in/site-visit" },
-      { property: "og:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { property: "og:image", content: "https://www.slvgroup.co.in/og/site-visit.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Book a Site Visit — SLV Group" },
       {
@@ -30,7 +33,7 @@ export const Route = createFileRoute("/site-visit")({
         content:
           "Schedule a guided site visit to SLV Group's premier residential communities and plotted developments.",
       },
-      { name: "twitter:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/site-visit.jpg" },
     ],
     links: [
       {
@@ -40,12 +43,14 @@ export const Route = createFileRoute("/site-visit")({
     ],
   }),
   loader: async () => {
-    const { data } = await supabase
-      .from("projects")
-      .select("*")
-      .eq("is_published", true)
-      .eq("status", "Ongoing")
-      .order("sort_order", { ascending: true });
+    const { data } = await withRetry(() =>
+      supabase
+        .from("projects")
+        .select("*")
+        .eq("is_published", true)
+        .eq("status", "Ongoing")
+        .order("sort_order", { ascending: true }),
+    );
 
     const allProjects =
       data && data.length > 0 ? data.map(mapSupabaseToProject) : [...staticProjects];

@@ -37,6 +37,50 @@ const SUPABASE_KEY =
 
 const today = new Date().toISOString().slice(0, 10);
 
+/**
+ * Last real change of a static page = last git commit touching its route file.
+ * Stamping every page with the build date on each deploy tells Google "everything
+ * changed" and makes it ignore <lastmod>, so if git history isn't available we omit it.
+ */
+const { execFileSync } = require("child_process");
+let shallowRepo = null;
+function isShallowRepo() {
+  if (shallowRepo === null) {
+    try {
+      shallowRepo =
+        execFileSync("git", ["rev-parse", "--is-shallow-repository"], {
+          cwd: ROOT,
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "ignore"],
+        }).trim() !== "false";
+    } catch {
+      shallowRepo = true;
+    }
+  }
+  return shallowRepo;
+}
+function gitLastModified(relPath) {
+  // In a shallow clone (CI builds) the oldest fetched commit looks like it touched every
+  // file, which would give wrong dates — leave <lastmod> out instead.
+  if (isShallowRepo()) return null;
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", relPath], {
+      cwd: ROOT,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+  } catch {
+    return null;
+  }
+}
+function routeFileFor(urlPath) {
+  if (urlPath === "/") return "src/routes/index.tsx";
+  if (urlPath === "/projects") return "src/routes/projects.index.tsx";
+  if (urlPath.startsWith("/locations/")) return "src/data/locations.ts";
+  return `src/routes${urlPath}.tsx`;
+}
+
 const staticEntries = [
   { path: "/", changefreq: "daily", priority: "1.0" },
   { path: "/about", changefreq: "monthly", priority: "0.8" },
@@ -108,6 +152,23 @@ function staticProjectSlugs() {
   return Array.from(src.matchAll(/\bslug:\s*"([^"]+)"/g), (m) => ({ slug: m[1] }));
 }
 
+/** Published blog posts from src/data/blog.ts (drafts are skipped). */
+function blogEntries() {
+  const file = path.join(ROOT, "src", "data", "blog.ts");
+  if (!fs.existsSync(file)) return [];
+  const src = fs.readFileSync(file, "utf8");
+  const entries = [];
+  const re =
+    /slug:\s*"([^"]+)"[\s\S]*?updated:\s*"(\d{4}-\d{2}-\d{2})"[\s\S]*?draft:\s*(true|false)/g;
+  for (const m of src.matchAll(re)) {
+    if (m[3] === "true") continue;
+    entries.push({ path: `/blog/${m[1]}`, changefreq: "monthly", priority: "0.7", lastmod: m[2] });
+  }
+  if (entries.length)
+    entries.unshift({ path: "/blog", changefreq: "weekly", priority: "0.7", lastmod: null });
+  return entries;
+}
+
 async function generate() {
   let rows = [];
   let source = "Supabase";
@@ -145,7 +206,11 @@ async function generate() {
     });
   }
 
-  const allEntries = [...staticEntries.map((e) => ({ ...e, lastmod: today })), ...projectEntries];
+  const allEntries = [
+    ...staticEntries.map((e) => ({ ...e, lastmod: gitLastModified(routeFileFor(e.path)) })),
+    ...blogEntries(),
+    ...projectEntries,
+  ];
 
   const urls = allEntries.map((e) =>
     [

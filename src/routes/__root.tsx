@@ -167,14 +167,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Leading real estate developers in Vijayawada, Guntur & Amaravati CRDA region. Delivering premium layouts and residences.",
       },
-      {
-        property: "og:image",
-        content: "https://www.slvgroup.co.in/slv-logo.png",
-      },
-      {
-        name: "twitter:image",
-        content: "https://www.slvgroup.co.in/slv-logo.png",
-      },
+      // Default 1200x630 share image; pages override with their own /og/*.jpg
+      { property: "og:image", content: "https://www.slvgroup.co.in/og/default.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/default.jpg" },
     ],
     // NOTE: No canonical here. Each page sets its own canonical in its route `head`.
     // A root-level canonical is rendered on every page in addition to the page's own,
@@ -183,8 +180,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "icon",
         type: "image/png",
-        href: "/slv-logo.png",
+        href: "/slv-icon.png",
       },
+      { rel: "apple-touch-icon", href: "/slv-icon.png" },
       {
         rel: "icon",
         type: "image/x-icon",

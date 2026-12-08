@@ -45,6 +45,8 @@ import { Route as AdminMessagesRouteImport } from './routes/admin/messages'
 import { Route as AdminProjectsRouteImport } from './routes/admin/projects'
 import { Route as AdminSignupRouteImport } from './routes/admin/signup'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as LocationsLocationRouteImport } from './routes/locations.$location'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
@@ -231,6 +233,16 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocationsLocationRoute = LocationsLocationRouteImport.update({
   id: '/locations/$location',
   path: '/locations/$location',
@@ -283,9 +295,11 @@ export interface FileRoutesByFullPath {
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/signup': typeof AdminSignupRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -323,9 +337,11 @@ export interface FileRoutesByTo {
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/signup': typeof AdminSignupRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/blog': typeof BlogIndexRoute
   '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
@@ -365,9 +381,11 @@ export interface FileRoutesById {
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/signup': typeof AdminSignupRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
@@ -408,9 +426,11 @@ export interface FileRouteTypes {
     | '/admin/projects'
     | '/admin/signup'
     | '/api/chat'
+    | '/blog/$slug'
     | '/locations/$location'
     | '/projects/$slug'
     | '/admin/'
+    | '/blog/'
     | '/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -448,9 +468,11 @@ export interface FileRouteTypes {
     | '/admin/projects'
     | '/admin/signup'
     | '/api/chat'
+    | '/blog/$slug'
     | '/locations/$location'
     | '/projects/$slug'
     | '/admin'
+    | '/blog'
     | '/projects'
   id:
     | '__root__'
@@ -489,9 +511,11 @@ export interface FileRouteTypes {
     | '/admin/projects'
     | '/admin/signup'
     | '/api/chat'
+    | '/blog/$slug'
     | '/locations/$location'
     | '/projects/$slug'
     | '/admin/'
+    | '/blog/'
     | '/projects/'
   fileRoutesById: FileRoutesById
 }
@@ -523,8 +547,10 @@ export interface RootRouteChildren {
   VendorsSuppliersRegistrationRoute: typeof VendorsSuppliersRegistrationRoute
   WorkshopRoute: typeof WorkshopRoute
   ApiChatRoute: typeof ApiChatRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   LocationsLocationRoute: typeof LocationsLocationRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
 
@@ -782,6 +808,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/locations/$location': {
       id: '/locations/$location'
       path: '/locations/$location'
@@ -860,8 +900,10 @@ const rootRouteChildren: RootRouteChildren = {
   VendorsSuppliersRegistrationRoute: VendorsSuppliersRegistrationRoute,
   WorkshopRoute: WorkshopRoute,
   ApiChatRoute: ApiChatRoute,
+  BlogSlugRoute: BlogSlugRoute,
   LocationsLocationRoute: LocationsLocationRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport

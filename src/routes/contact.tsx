@@ -35,14 +35,16 @@ export const Route = createFileRoute("/contact")({
         content: "Book a site visit or reach our relationship management team.",
       },
       { property: "og:url", content: "https://www.slvgroup.co.in/contact" },
-      { property: "og:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { property: "og:image", content: "https://www.slvgroup.co.in/og/contact.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Contact SLV Group" },
       {
         name: "twitter:description",
         content: "Book a site visit or reach our relationship management team.",
       },
-      { name: "twitter:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/contact.jpg" },
     ],
     links: [
       {

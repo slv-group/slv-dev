@@ -4,6 +4,7 @@ import slvLogo from "@/assets/SLV_Group_Logo.png";
 
 import { SOCIAL_LINKS, hasSocialUrl, type SocialLinkInfo } from "@/lib/social";
 import { LOCATION_PAGES } from "@/data/locations";
+import { visiblePosts } from "@/data/blog";
 
 const socialLinks: SocialLinkInfo[] = [
   SOCIAL_LINKS.facebook,
@@ -36,6 +37,8 @@ const buyersGuide = [
   { label: "Buyer's Guide Overview", to: "/buyers-guide" },
   { label: "EMI Calculator", to: "/emi-calculator" },
   { label: "FAQ'S", to: "/faq" },
+  // Linked only once at least one post is visible on this build
+  ...(visiblePosts().length ? [{ label: "Blog & Area Guides", to: "/blog" }] : []),
 ];
 
 const message = encodeURIComponent(
@@ -97,7 +100,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         {/* Brand column */}
         <div>
-          <span className="inline-flex rounded-2xl px-4 py-3 shadow-lg">
+          <span className="inline-flex rounded-2xl bg-white px-4 py-3 shadow-lg">
             <img src={slvLogo} alt="SLV Group" className="h-12 w-auto object-contain" />
           </span>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/55">

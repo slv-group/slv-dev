@@ -21,14 +21,16 @@ export const Route = createFileRoute("/careers")({
         content: "Build your career with one of Andhra Pradesh's leading real estate developers.",
       },
       { property: "og:url", content: "https://www.slvgroup.co.in/careers" },
-      { property: "og:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { property: "og:image", content: "https://www.slvgroup.co.in/og/careers.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Careers at SLV Group" },
       {
         name: "twitter:description",
         content: "Build your career with one of Andhra Pradesh's leading real estate developers.",
       },
-      { name: "twitter:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/careers.jpg" },
     ],
     links: [
       {

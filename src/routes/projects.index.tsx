@@ -10,6 +10,7 @@ import {
   matchesLocation,
 } from "@/data/projects";
 import { supabase } from "@/integrations/supabase/client";
+import { withRetry } from "@/lib/supabase-retry";
 import { mapSupabaseToProject } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { Search, MapPin, RotateCcw, BedDouble, ArrowUpDown } from "lucide-react";
@@ -31,7 +32,9 @@ export const Route = createFileRoute("/projects/")({
           "Browse our portfolio of plotted developments, residential communities, and commercial landmarks in Vijayawada and Amaravati.",
       },
       { property: "og:url", content: "https://www.slvgroup.co.in/projects" },
-      { property: "og:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { property: "og:image", content: "https://www.slvgroup.co.in/og/projects.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Projects Portfolio — SLV Group" },
       {
@@ -39,7 +42,7 @@ export const Route = createFileRoute("/projects/")({
         content:
           "Browse our portfolio of plotted developments, residential communities, and commercial landmarks in Vijayawada and Amaravati.",
       },
-      { name: "twitter:image", content: "https://www.slvgroup.co.in/slv-logo.png" },
+      { name: "twitter:image", content: "https://www.slvgroup.co.in/og/projects.jpg" },
     ],
     links: [
       {
@@ -63,11 +66,13 @@ export const Route = createFileRoute("/projects/")({
   }),
   loader: async () => {
     // Try to fetch any DB projects (admin-added)
-    const { data } = await supabase
-      .from("projects")
-      .select("*")
-      .eq("is_published", true)
-      .order("sort_order", { ascending: true });
+    const { data } = await withRetry(() =>
+      supabase
+        .from("projects")
+        .select("*")
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true }),
+    );
 
     const allProjects =
       data && data.length > 0 ? data.map(mapSupabaseToProject) : [...staticProjects];
@@ -300,7 +305,7 @@ function ProjectsPage() {
       <div className="mx-auto max-w-7xl px-6">
         <p className="section-label text-gold">Our Portfolio</p>
         <h1 className="mt-3 font-display text-4xl font-bold text-foreground sm:text-6xl">
-          Find Your Projects
+          Projects in Vijayawada &amp; Amaravati
         </h1>
         <p className="mt-4 max-w-2xl text-muted-foreground">
           Refine by location, specification, status, and type to discover the home that matches your
