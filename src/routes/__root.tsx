@@ -232,6 +232,12 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isAdminRoute = pathname.startsWith("/admin");
+  // Pages embedded in the /launch walkthrough (?embed=1) and the launch page itself
+  // must not show floating widgets or the delayed contact popup.
+  const isEmbed = useRouterState({
+    select: (s) => /[?&]embed=1(&|$)/.test(s.location.searchStr ?? ""),
+  });
+  const hideWidgets = isAdminRoute || isEmbed || pathname === "/launch";
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -242,10 +248,10 @@ function RootComponent() {
           <Outlet />
         </main>
         {!isAdminRoute && <Footer />}
-        {!isAdminRoute && <ComparisonBar />}
-        {!isAdminRoute && <WhatsAppButton />}
-        {!isAdminRoute && <DeferredAIAssistant />}
-        {!isAdminRoute && <DeferredContactPopup />}
+        {!hideWidgets && <ComparisonBar />}
+        {!hideWidgets && <WhatsAppButton />}
+        {!hideWidgets && <DeferredAIAssistant />}
+        {!hideWidgets && <DeferredContactPopup />}
         <Toaster position="top-center" richColors />
       </StoreProvider>
     </QueryClientProvider>
