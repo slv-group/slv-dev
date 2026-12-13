@@ -39,7 +39,7 @@ import slvLogoLight from "@/assets/SLV_Group_Logo_light.png";
 
 const SITE_URL = "https://www.slvgroup.co.in/";
 const SITE_LABEL = "www.slvgroup.co.in";
-const LAUNCH_DATE_LABEL = "01 NOV 2026";
+const LAUNCH_DATE_LABEL = "13 DEC 2026";
 
 /** Base scene lengths in ms (scaled by ?duration=). */
 const BASE_TIMING = {
