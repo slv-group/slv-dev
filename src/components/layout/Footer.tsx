@@ -3,7 +3,7 @@ import { MapPin, Phone, Mail, MessageCircle, ArrowUpRight, Crown } from "lucide-
 import slvLogo from "@/assets/SLV_Group_Logo_light.png";
 
 import { SOCIAL_LINKS, hasSocialUrl, type SocialLinkInfo } from "@/lib/social";
-import { LOCATION_PAGES } from "@/data/locations";
+import { LOCATION_PAGES, COLLECTION_PAGES } from "@/data/locations";
 import { visiblePosts } from "@/data/blog";
 
 const socialLinks: SocialLinkInfo[] = [
@@ -181,6 +181,25 @@ export function Footer() {
                   className="group inline-flex items-center gap-1.5 text-sm text-white/55 transition-all duration-300 hover:text-gold"
                 >
                   <span>Projects in {l.name}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-all duration-300 group-hover:opacity-100" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h4 className="section-label mt-10 text-gold tracking-[0.28em]">Explore</h4>
+          <div
+            className="mt-2 h-px w-8 opacity-40"
+            style={{ background: "var(--gradient-gold)" }}
+          />
+          <ul className="mt-4 space-y-3.5">
+            {COLLECTION_PAGES.map((l) => (
+              <li key={l.slug}>
+                <Link
+                  to="/locations/$location"
+                  params={{ location: l.slug }}
+                  className="group inline-flex items-center gap-1.5 text-sm text-white/55 transition-all duration-300 hover:text-gold"
+                >
+                  <span>{l.linkLabel ?? l.name}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-all duration-300 group-hover:opacity-100" />
                 </Link>
               </li>
