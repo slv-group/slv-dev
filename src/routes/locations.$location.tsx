@@ -9,7 +9,12 @@ import {
   type Project,
   type ProjectStatus,
 } from "@/data/projects";
-import { LOCATION_PAGES, getLocationPage, projectsForLocation } from "@/data/locations";
+import {
+  LOCATION_PAGES,
+  COLLECTION_PAGES,
+  getLocationPage,
+  projectsForLocation,
+} from "@/data/locations";
 import { SITE_URL, faqJsonLd, jsonLd } from "@/lib/seo";
 
 const statusOrder: Record<ProjectStatus, number> = { Ongoing: 1, Upcoming: 2, Completed: 3 };
@@ -33,7 +38,9 @@ export const Route = createFileRoute("/locations/$location")({
     const projects = projectsForLocation(page, all).sort(
       (a, b) => statusOrder[a.status] - statusOrder[b.status],
     );
-    return { page, projects };
+    // Loader data is serialised for the client, so drop the (function) filter.
+    const { filter: _filter, ...pageData } = page;
+    return { page: pageData, projects };
   },
   head: ({ loaderData }) => {
     const page = loaderData?.page;
@@ -75,6 +82,13 @@ function LocationPageView() {
   const url = `${SITE_URL}/locations/${page.slug}`;
   const ongoing = projects.filter((p) => p.status !== "Completed");
   const completed = projects.filter((p) => p.status === "Completed");
+  const isCollection = page.kind === "collection";
+  const ongoingHeading = isCollection
+    ? `Ongoing — ${page.name}`
+    : `Ongoing projects in ${page.name}`;
+  const completedHeading = isCollection
+    ? `Completed — ${page.name}`
+    : `Completed projects in ${page.name}`;
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -86,7 +100,9 @@ function LocationPageView() {
         name: page.h1,
         description: page.description,
         isPartOf: { "@id": `${SITE_URL}/#website` },
-        about: { "@type": "Place", name: `${page.name}, Andhra Pradesh` },
+        about: isCollection
+          ? { "@type": "Place", name: "Vijayawada, Andhra Pradesh" }
+          : { "@type": "Place", name: `${page.name}, Andhra Pradesh` },
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: projects.length,
@@ -153,7 +169,8 @@ function LocationPageView() {
 
         <header className="mt-6 max-w-3xl">
           <p className="section-label text-gold flex items-center gap-2">
-            <MapPin className="h-4 w-4" /> {page.name}, Andhra Pradesh
+            <MapPin className="h-4 w-4" />{" "}
+            {isCollection ? "Vijayawada, Andhra Pradesh" : `${page.name}, Andhra Pradesh`}
           </p>
           <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-foreground sm:text-5xl">
             {page.h1}
@@ -175,7 +192,7 @@ function LocationPageView() {
               id="ongoing-heading"
               className="font-display text-2xl font-semibold text-foreground"
             >
-              Ongoing projects in {page.name}
+              {ongoingHeading}
             </h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {ongoing.map((p) => (
@@ -191,7 +208,7 @@ function LocationPageView() {
               id="completed-heading"
               className="font-display text-2xl font-semibold text-foreground"
             >
-              Completed projects in {page.name}
+              {completedHeading}
             </h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {completed.map((p) => (
@@ -219,20 +236,22 @@ function LocationPageView() {
 
         <section className="mt-16" aria-labelledby="other-locations">
           <h2 id="other-locations" className="font-display text-xl font-semibold text-foreground">
-            Other locations
+            Explore more
           </h2>
           <ul className="mt-4 flex flex-wrap gap-3">
-            {LOCATION_PAGES.filter((l) => l.slug !== page.slug).map((l) => (
-              <li key={l.slug}>
-                <Link
-                  to="/locations/$location"
-                  params={{ location: l.slug }}
-                  className="inline-flex rounded-full border border-border px-4 py-2 text-sm text-foreground hover:border-gold hover:text-gold transition-colors"
-                >
-                  Projects in {l.name}
-                </Link>
-              </li>
-            ))}
+            {[...LOCATION_PAGES, ...COLLECTION_PAGES]
+              .filter((l) => l.slug !== page.slug)
+              .map((l) => (
+                <li key={l.slug}>
+                  <Link
+                    to="/locations/$location"
+                    params={{ location: l.slug }}
+                    className="inline-flex rounded-full border border-border px-4 py-2 text-sm text-foreground hover:border-gold hover:text-gold transition-colors"
+                  >
+                    {l.kind === "collection" ? l.name : `Projects in ${l.name}`}
+                  </Link>
+                </li>
+              ))}
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

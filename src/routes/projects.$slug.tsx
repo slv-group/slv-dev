@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { responsiveImg, imgUrl } from "@/lib/image";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { ALL_LANDING_PAGES, projectsForLocation } from "@/data/locations";
 import {
   MapPin,
   Heart,
@@ -1048,6 +1049,33 @@ function ProjectDetails() {
           ))}
         </div>
       </section>
+
+      {/* ═══════ Explore (internal links to area & property-type pages) ═══════ */}
+      {(() => {
+        const pages = ALL_LANDING_PAGES.filter((l) => projectsForLocation(l, [project]).length > 0);
+        if (pages.length === 0) return null;
+        return (
+          <nav
+            aria-label="Explore similar projects"
+            className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 lg:px-8"
+          >
+            <p className="text-sm font-medium text-muted-foreground">Explore similar projects</p>
+            <ul className="mt-3 flex flex-wrap gap-2.5">
+              {pages.map((l) => (
+                <li key={l.slug}>
+                  <Link
+                    to="/locations/$location"
+                    params={{ location: l.slug }}
+                    className="inline-flex rounded-full border border-border px-4 py-2 text-sm text-foreground hover:border-gold hover:text-gold transition-colors"
+                  >
+                    {l.kind === "collection" ? l.name : `Projects in ${l.name}`}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        );
+      })()}
 
       {/* ═══════ Related ═══════ */}
       {moreProjects.length > 0 && (

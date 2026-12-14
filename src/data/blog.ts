@@ -39,9 +39,9 @@ export const BLOG_POSTS: BlogPost[] = [
       "A step-by-step guide to checking an apartment or plot project on the AP RERA website before you buy, and what to look for in the record.",
     excerpt:
       "Before you pay a booking amount, check the project on the AP RERA portal. Here is how to do it in a few minutes, and what the record tells you.",
-    published: "2026-12-08",
-    updated: "2026-12-08",
-    draft: true,
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    draft: false,
     readMinutes: 4,
     image: "/og/blog.jpg",
     sections: [
@@ -98,9 +98,9 @@ export const BLOG_POSTS: BlogPost[] = [
       "What it's like to live in Gunadala, Vijayawada: landmarks, connectivity, schools and the SLV Group apartments in the neighbourhood.",
     excerpt:
       "Gunadala is one of Vijayawada's best-known residential neighbourhoods. Here's a quick guide to the area and the SLV homes you'll find there.",
-    published: "2026-12-08",
-    updated: "2026-12-08",
-    draft: true,
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    draft: false,
     readMinutes: 4,
     image: "/og/loc-vijayawada.jpg",
     sections: [
@@ -158,9 +158,9 @@ export const BLOG_POSTS: BlogPost[] = [
       "Can NRIs buy property in Andhra Pradesh? Rules, payments, home loans, power of attorney and the steps to buy a home in Vijayawada or Amaravati from abroad.",
     excerpt:
       "Buying a home back home from abroad is easier than many NRIs expect. Here are the rules and a simple step-by-step plan.",
-    published: "2026-12-08",
-    updated: "2026-12-08",
-    draft: true,
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    draft: false,
     readMinutes: 5,
     image: "/og/nri-corner.jpg",
     sections: [

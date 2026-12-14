@@ -109,6 +109,11 @@ const staticEntries = [
   { path: "/locations/amaravati", changefreq: "weekly", priority: "0.8" },
   { path: "/locations/gannavaram", changefreq: "weekly", priority: "0.8" },
   { path: "/locations/bhimavaram", changefreq: "monthly", priority: "0.7" },
+  // Property-type landing pages (COLLECTION_PAGES in src/data/locations.ts)
+  { path: "/locations/villas-in-vijayawada", changefreq: "weekly", priority: "0.8" },
+  { path: "/locations/plots-in-vijayawada", changefreq: "weekly", priority: "0.8" },
+  { path: "/locations/luxury-apartments-in-vijayawada", changefreq: "weekly", priority: "0.8" },
+  { path: "/locations/commercial-spaces-in-vijayawada", changefreq: "weekly", priority: "0.7" },
 ];
 
 /** Must match canonicalProjectSlug() in src/data/projects.ts */
