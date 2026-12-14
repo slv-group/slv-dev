@@ -38,7 +38,9 @@ export const Route = createFileRoute("/locations/$location")({
     const projects = projectsForLocation(page, all).sort(
       (a, b) => statusOrder[a.status] - statusOrder[b.status],
     );
-    return { page, projects };
+    // Loader data is serialised for the client, so drop the (function) filter.
+    const { filter: _filter, ...pageData } = page;
+    return { page: pageData, projects };
   },
   head: ({ loaderData }) => {
     const page = loaderData?.page;
@@ -81,7 +83,9 @@ function LocationPageView() {
   const ongoing = projects.filter((p) => p.status !== "Completed");
   const completed = projects.filter((p) => p.status === "Completed");
   const isCollection = page.kind === "collection";
-  const ongoingHeading = isCollection ? `Ongoing — ${page.name}` : `Ongoing projects in ${page.name}`;
+  const ongoingHeading = isCollection
+    ? `Ongoing — ${page.name}`
+    : `Ongoing projects in ${page.name}`;
   const completedHeading = isCollection
     ? `Completed — ${page.name}`
     : `Completed projects in ${page.name}`;

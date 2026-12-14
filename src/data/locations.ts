@@ -154,8 +154,7 @@ export const COLLECTION_PAGES: LocationPage[] = [
       "Each project page lists villa sizes, floor plans, amenities and approval details. Our team can arrange a site visit on a day that suits you.",
     ],
     match: VIJAYAWADA_REGION,
-    filter: (p) =>
-      p.category === "Villa" || (p.category !== "Plots" && /villa/i.test(p.bedrooms)),
+    filter: (p) => p.category === "Villa" || (p.category !== "Plots" && /villa/i.test(p.bedrooms)),
     faqs: [
       {
         q: "Which villa projects does SLV Group have in Vijayawada?",

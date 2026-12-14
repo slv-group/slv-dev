@@ -1052,9 +1052,7 @@ function ProjectDetails() {
 
       {/* ═══════ Explore (internal links to area & property-type pages) ═══════ */}
       {(() => {
-        const pages = ALL_LANDING_PAGES.filter(
-          (l) => projectsForLocation(l, [project]).length > 0,
-        );
+        const pages = ALL_LANDING_PAGES.filter((l) => projectsForLocation(l, [project]).length > 0);
         if (pages.length === 0) return null;
         return (
           <nav
