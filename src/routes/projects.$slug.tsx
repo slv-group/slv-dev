@@ -2,6 +2,7 @@ import { useState } from "react";
 import { responsiveImg, imgUrl } from "@/lib/image";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ALL_LANDING_PAGES, projectsForLocation } from "@/data/locations";
+import { getProjectSeo } from "@/data/projectSeo";
 import {
   MapPin,
   Heart,
@@ -139,9 +140,12 @@ export const Route = createFileRoute("/projects/$slug")({
           `${p.name} — SLV Group`,
         ].map((t) => t.replace(/ \| (?= —|$)/, ""))
       : [];
-    const title = p
-      ? (titleOptions.find((t) => t.length <= 60) ?? titleOptions[titleOptions.length - 1])
-      : "Project — SLV Group";
+    const seo = getProjectSeo(p?.slug);
+    const title = seo?.title
+      ? seo.title
+      : p
+        ? (titleOptions.find((t) => t.length <= 60) ?? titleOptions[titleOptions.length - 1])
+        : "Project — SLV Group";
 
     // Search-result snippet: what it is, where, status/approval, then a call to action.
     // Parts are added in priority order and skipped if they'd push past ~160 characters,
@@ -155,30 +159,32 @@ export const Route = createFileRoute("/projects/$slug")({
       : "";
     const reraText = p?.reraNumber && /^P\d/.test(p.reraNumber) ? "AP RERA registered" : "";
     const unit = p?.areaUnit === "sq yd" || p?.category === "Plots" ? "sq yd" : "sq ft";
-    const description = p
-      ? (() => {
-          const lead = `${p.name}: ${[kind, place && `in ${place}`].filter(Boolean).join(" ")} by SLV Group.`;
-          const status = `${[statusText, reraText].filter(Boolean).join(", ")}.`;
-          const size = p.sqftFrom ? `From ${p.sqftFrom.toLocaleString("en-IN")} ${unit}.` : "";
-          const ctas = [
-            "See photos, floor plans & amenities, and book a free site visit.",
-            "See photos & floor plans, and book a site visit.",
-            "Book a free site visit.",
-          ];
-          // Most informative snippet that fits in ~160 characters; the call to action
-          // matters more for clicks than the size, so it's kept before size is.
-          const candidates = [
-            ...ctas.map((c) => [lead, status, size, c]),
-            ...ctas.map((c) => [lead, status, c]),
-            [lead, status, size],
-            [lead, status],
-          ].map((parts) => parts.filter(Boolean).join(" ").replace(/\s+/g, " "));
-          const fit = candidates.find((c) => c.length <= 160);
-          return (
-            fit ?? `${candidates[candidates.length - 1].slice(0, 157).replace(/\s+\S*$/, "")}…`
-          );
-        })()
-      : "Residential development by SLV Group in Vijayawada & Amaravati region.";
+    const description = seo?.description
+      ? seo.description
+      : p
+        ? (() => {
+            const lead = `${p.name}: ${[kind, place && `in ${place}`].filter(Boolean).join(" ")} by SLV Group.`;
+            const status = `${[statusText, reraText].filter(Boolean).join(", ")}.`;
+            const size = p.sqftFrom ? `From ${p.sqftFrom.toLocaleString("en-IN")} ${unit}.` : "";
+            const ctas = [
+              "See photos, floor plans & amenities, and book a free site visit.",
+              "See photos & floor plans, and book a site visit.",
+              "Book a free site visit.",
+            ];
+            // Most informative snippet that fits in ~160 characters; the call to action
+            // matters more for clicks than the size, so it's kept before size is.
+            const candidates = [
+              ...ctas.map((c) => [lead, status, size, c]),
+              ...ctas.map((c) => [lead, status, c]),
+              [lead, status, size],
+              [lead, status],
+            ].map((parts) => parts.filter(Boolean).join(" ").replace(/\s+/g, " "));
+            const fit = candidates.find((c) => c.length <= 160);
+            return (
+              fit ?? `${candidates[candidates.length - 1].slice(0, 157).replace(/\s+\S*$/, "")}…`
+            );
+          })()
+        : "Residential development by SLV Group in Vijayawada & Amaravati region.";
 
     return {
       meta: [
@@ -250,9 +256,11 @@ function projectJsonLd(project: Project) {
   };
   // People also search the older spelling ("SLV Amaravathi Grand 3") — tell search engines
   // it's the same project without showing a second spelling on the page.
-  const alternateName = /Amaravati/.test(project.name)
-    ? [project.name.replace(/Amaravati/g, "Amaravathi")]
-    : undefined;
+  const altNames = [
+    ...(/Amaravati/.test(project.name) ? [project.name.replace(/Amaravati/g, "Amaravathi")] : []),
+    ...(getProjectSeo(project.slug)?.alternateNames ?? []),
+  ].filter((n, i, a) => n !== project.name && a.indexOf(n) === i);
+  const alternateName = altNames.length ? altNames : undefined;
   const amenities = project.amenities
     .map((a) => (typeof a === "string" ? a : a?.name))
     .filter(Boolean)
@@ -740,6 +748,30 @@ function ProjectDetails() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold sm:mt-0" />
               <span>{formatLocationCity(project.location, project.city)}</span>
             </p>
+            {(() => {
+              const seo = getProjectSeo(project.slug);
+              if (!seo?.alternateNames?.length && !seo?.seeAlso) return null;
+              return (
+                <div className="mt-2 space-y-1 text-sm text-muted-foreground">
+                  {seo.alternateNames?.length ? (
+                    <p>Also known as {seo.alternateNames.slice(0, 2).join(" · ")}</p>
+                  ) : null}
+                  {seo.seeAlso ? (
+                    <p>
+                      Looking for{" "}
+                      <Link
+                        to="/projects/$slug"
+                        params={{ slug: seo.seeAlso.slug }}
+                        className="text-gold underline underline-offset-2"
+                      >
+                        {seo.seeAlso.label}
+                      </Link>
+                      ?
+                    </p>
+                  ) : null}
+                </div>
+              );
+            })()}
             {project.reraNumber && (
               <p className="mt-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 {/^P\d/.test(project.reraNumber) ? "AP RERA No." : "Approval No."}{" "}

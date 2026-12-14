@@ -69,6 +69,15 @@
   ],
   "headers": [
     {
+      "source": "/assets/(.*)\\.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)\\.(jpg|jpeg|png|webp|avif|svg|gif|mp4|webm|pdf)",
       "headers": [
         {
