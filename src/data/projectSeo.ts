@@ -1,0 +1,77 @@
+/**
+ * Hand-written search titles, descriptions and alternate names for the projects
+ * SLV Group is actively selling. These win over the auto-generated ones in
+ * routes/projects.$slug.tsx. Keyed by the public (canonical) slug.
+ *
+ * Keep titles ≤ 60 characters and descriptions ≤ 160 so Google shows them in full.
+ * Alternate names are the spellings buyers actually type into Google (from Search Console).
+ */
+export interface ProjectSeo {
+  title: string;
+  description: string;
+  /** Other names for the same project; used in structured data and shown as "Also known as". */
+  alternateNames?: string[];
+  /** A similarly named project people may have meant (avoids mix-ups in search). */
+  seeAlso?: { slug: string; label: string };
+}
+
+export const PROJECT_SEO: Record<string, ProjectSeo> = {
+  "slv-amaravati-grand-3": {
+    title: "SLV Amaravathi Grand III (Grand 3) | 3 & 4 BHK, Gunadala",
+    description:
+      "SLV Amaravathi Grand III (Grand 3): 3 & 4 BHK flats, 2,325–3,250 sq ft, in Gunadala, Vijayawada. AP RERA P06170014272. Pool & clubhouse. Book a site visit.",
+    alternateNames: [
+      "SLV Amaravathi Grand III",
+      "SLV Amaravathi Grand 3",
+      "SLV Amaravati Grand III",
+      "SLV Grand 3 Vijayawada",
+    ],
+  },
+  "slv-green-grandeur": {
+    title: "SLV Green Grandeur | Triplex Villas, Nidamanuru, Vijayawada",
+    description:
+      "SLV Green Grandeur: 44 luxury triplex (G+2) villas of 5,400–5,860 sq ft at Nidamanuru, near NH-16, Vijayawada. Pool, spa & gym. AP RERA registered. Visit today.",
+    alternateNames: ["Green Grandeur Vijayawada", "SLV Green Grandeur Villas"],
+  },
+  "slv-green-meadows": {
+    title: "SLV Green Meadows | Gated Villas, Ramavarappadu, Vijayawada",
+    description:
+      "SLV Green Meadows: duplex villas in a gated community at Ramavarappadu, Vijayawada, near NH-16. Clubhouse, pool, gym & sports courts. See photos & book a visit.",
+    alternateNames: ["SLV Green Meadows Villas", "SLV Meadows Vijayawada"],
+    seeAlso: { slug: "slv-laila-green-meadows", label: "SLV Laila Green Meadows (Kesarapalli)" },
+  },
+  "slv-laila-green-meadows": {
+    title: "SLV Laila Green Meadows | Completed Homes in Kesarapalli",
+    description:
+      "SLV Laila Green Meadows: 182 completed homes in Kesarapalli, Vijayawada, near the airport. Not to be confused with SLV Green Meadows villas in Ramavarappadu.",
+    seeAlso: { slug: "slv-green-meadows", label: "SLV Green Meadows villas (Ramavarappadu)" },
+  },
+  "slv-cbn-nagar": {
+    title: "SLV CBN Nagar | Villa Plots in Ramavarappadu, Vijayawada",
+    description:
+      "SLV CBN Nagar: 169 approved villa plots in a gated layout at Ramavarappadu, Vijayawada. 40 ft BT roads, 100% vastu, near NH-16. Book a free site visit.",
+    alternateNames: ["SLV CBN Nagar Plots"],
+  },
+  "slv-green-lands": {
+    title: "SLV Green Lands | Vastu Plots in Guntupalli, Vijayawada",
+    description:
+      "SLV Green Lands: 100% vastu plots in Guntupalli, Vijayawada, near NH-65 and Rayanapadu station. 40 ft BT roads and full infrastructure. Book a site visit.",
+    alternateNames: ["SLV Green Lands Guntupalli"],
+  },
+  "slv-green-horizon": {
+    title: "SLV Green Horizon (Aerocity-1) | Villa Plots, Gannavaram",
+    description:
+      "SLV Green Horizon (Aerocity-1): villa plots at Purushothapatnam, Gannavaram, about 5 km from Gannavaram Airport. Clubhouse with pool. Book a free site visit.",
+    alternateNames: ["SLV Aerocity-1", "SLV Aerocity 1 Gannavaram"],
+  },
+  "slv-green-horizon-2": {
+    title: "SLV Green Horizon-2 (Aerocity-2) | Plots in Gannavaram",
+    description:
+      "SLV Green Horizon-2 (Aerocity-2): villa plots at Vedurupavuluru, Gannavaram, 4 km from Gannavaram Airport. Wide roads, clear titles. Book a site visit.",
+    alternateNames: ["SLV Aerocity-2", "SLV Aerocity 2 Gannavaram"],
+  },
+};
+
+export function getProjectSeo(slug: string | undefined): ProjectSeo | undefined {
+  return slug ? PROJECT_SEO[slug] : undefined;
+}
