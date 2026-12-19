@@ -21,6 +21,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Toaster } from "@/components/ui/sonner";
 import { IMAGE_FALLBACK_SCRIPT } from "@/lib/image";
 import { SITE_JSON_LD, jsonLd } from "@/lib/seo";
+import { captureLeadOrigin } from "@/lib/lead-origin";
 
 const AIAssistant = lazy(() =>
   import("@/components/AIAssistant").then((module) => ({
@@ -238,6 +239,11 @@ function RootComponent() {
     select: (s) => /[?&]embed=1(&|$)/.test(s.location.searchStr ?? ""),
   });
   const hideWidgets = isAdminRoute || isEmbed || pathname === "/launch";
+
+  // Remember where this visitor came from (Google, Instagram…) for enquiry messages.
+  useEffect(() => {
+    captureLeadOrigin();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

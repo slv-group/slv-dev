@@ -14,6 +14,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { format, addHours, startOfHour } from "date-fns";
 import { cn } from "@/lib/utils";
+import { withLeadOrigin } from "@/lib/lead-origin";
 
 export function SiteVisitModal({
   projectId,
@@ -46,7 +47,7 @@ export function SiteVisitModal({
         name: formData.name,
         phone: formData.phone,
         project_id: projectId || null,
-        message: detailedMessage,
+        message: withLeadOrigin(detailedMessage),
         source: "site_visit",
         status: "new",
       });

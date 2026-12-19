@@ -12,6 +12,7 @@ import {
   formatInternationalPhone,
   validateOptionalEmail,
 } from "@/lib/country-codes";
+import { withLeadOrigin } from "@/lib/lead-origin";
 
 type ProjectOption = {
   id: string;
@@ -235,7 +236,7 @@ export function ContactPopup() {
         phone: formattedPrimaryPhone,
         email: emailAddress.trim() ? emailAddress.trim() : null,
         project_id: projectId,
-        message: formattedMessage,
+        message: withLeadOrigin(formattedMessage),
         source: "contact",
         status: "new",
       });

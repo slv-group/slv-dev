@@ -234,6 +234,22 @@ const absoluteUrl = (src?: string) => {
 };
 
 /** schema.org graph for a project page: the listing, the property itself and breadcrumbs. */
+/** Descriptive image alt text: what the project is and where, for Google Images and screen readers. */
+function imageAltBase(project: Project): string {
+  const type =
+    project.category === "Villa"
+      ? "villas"
+      : project.category === "Apartment"
+        ? "apartments"
+        : project.category === "Plots"
+          ? "plots"
+          : project.category === "Commercial"
+            ? "commercial spaces"
+            : "";
+  const where = formatLocationCity(project.location, project.city);
+  return [project.name, type && where ? `${type} in ${where}` : where].filter(Boolean).join(", ");
+}
+
 function projectJsonLd(project: Project) {
   const url = `${SITE}/projects/${project.slug}`;
   const residential = ["Apartment", "Villa", "Plots"].includes(project.category);
@@ -301,7 +317,7 @@ function projectJsonLd(project: Project) {
                 ...(project.sqftTo && project.sqftTo > project.sqftFrom
                   ? { maxValue: project.sqftTo }
                   : {}),
-                unitCode: "FTK",
+                unitCode: /yd|yard/i.test(project.areaUnit ?? "") ? "YDK" : "FTK",
               },
             }
           : {}),
@@ -506,7 +522,7 @@ function ProjectDetails() {
                 <img
                   key={i}
                   {...responsiveImg(g, "100vw", 1920)}
-                  alt={`${project.name} view ${i + 1}`}
+                  alt={`${imageAltBase(project)} — photo ${i + 1}`}
                   loading={i === 0 ? "eager" : "lazy"}
                   decoding="async"
                   fetchPriority={i === 0 ? "high" : "low"}
@@ -686,7 +702,7 @@ function ProjectDetails() {
                   <img
                     {...responsiveImg(g, "(min-width: 1024px) 25vw, 50vw", 640)}
                     loading="lazy"
-                    alt={`${project.name} ${i + 1}`}
+                    alt={`${project.name} photo ${i + 1} (thumbnail)`}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 
@@ -1023,7 +1039,7 @@ function ProjectDetails() {
                       1920,
                     )}
                     loading="lazy"
-                    alt={`${project.floorPlans[plan].type} floor plan`}
+                    alt={`${project.name} ${project.floorPlans[plan].type} floor plan`}
                     className="h-full w-full object-cover opacity-90 p-2 sm:p-4"
                   />
                   <span className="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-full glass px-3 py-1.5 text-xs font-medium">
@@ -1129,7 +1145,7 @@ function ProjectDetails() {
                       828,
                     )}
                     loading="lazy"
-                    alt={p.name}
+                    alt={imageAltBase(p)}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
