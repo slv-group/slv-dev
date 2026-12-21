@@ -11,6 +11,7 @@ import {
   formatInternationalPhone,
   validateOptionalEmail,
 } from "@/lib/country-codes";
+import { withLeadOrigin } from "@/lib/lead-origin";
 
 const message = encodeURIComponent(`Hello SLV Group,
 
@@ -198,7 +199,7 @@ function ContactPage() {
         phone: formattedPhone,
         email: emailAddress.trim() ? emailAddress.trim() : null,
         project_id: projectId,
-        message: formattedMessage,
+        message: withLeadOrigin(formattedMessage),
         source: "contact",
         status: "new",
       });

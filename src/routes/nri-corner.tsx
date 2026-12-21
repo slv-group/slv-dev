@@ -22,6 +22,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import nriHeroImage from "@/assets/nri/nri-hero.jpg";
+import { withLeadOrigin } from "@/lib/lead-origin";
 
 export const Route = createFileRoute("/nri-corner")({
   head: () => ({
@@ -203,7 +204,7 @@ ${formData.message}
         phone: formData.phone,
         email: formData.email,
         project_id: formData.projectId || null,
-        message: detailedMessage,
+        message: withLeadOrigin(detailedMessage),
         source: "contact", // Using 'contact' until 'nri' is added to the enum
         status: "new",
         notes: "NRI Enquiry",
