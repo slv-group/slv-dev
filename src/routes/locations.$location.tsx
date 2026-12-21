@@ -3,12 +3,7 @@ import { MapPin } from "lucide-react";
 import { PropertyCard } from "@/components/PropertyCard";
 import { supabase } from "@/integrations/supabase/client";
 import { withRetry, DataUnavailableError } from "@/lib/supabase-retry";
-import {
-  projects as staticProjects,
-  mapSupabaseToProject,
-  type Project,
-  type ProjectStatus,
-} from "@/data/projects";
+import { mapSupabaseToProject, type Project, type ProjectStatus } from "@/data/projects";
 import {
   LOCATION_PAGES,
   COLLECTION_PAGES,
@@ -34,7 +29,9 @@ export const Route = createFileRoute("/locations/$location")({
     if (error) throw new DataUnavailableError("Projects");
 
     const all: Project[] =
-      data && data.length > 0 ? data.map(mapSupabaseToProject) : [...staticProjects];
+      data && data.length > 0
+        ? data.map(mapSupabaseToProject)
+        : [...(await import("@/data/projects-static")).projects];
     const projects = projectsForLocation(page, all).sort(
       (a, b) => statusOrder[a.status] - statusOrder[b.status],
     );

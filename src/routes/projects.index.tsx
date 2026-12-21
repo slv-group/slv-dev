@@ -5,7 +5,6 @@ import {
   type ProjectCategory,
   type ProjectStatus,
   type Project,
-  projects as staticProjects,
   LOCATIONS,
   matchesLocation,
 } from "@/data/projects";
@@ -75,7 +74,9 @@ export const Route = createFileRoute("/projects/")({
     );
 
     const allProjects =
-      data && data.length > 0 ? data.map(mapSupabaseToProject) : [...staticProjects];
+      data && data.length > 0
+        ? data.map(mapSupabaseToProject)
+        : [...(await import("@/data/projects-static")).projects];
 
     // Sort projects: Ongoing → Upcoming → Completed
     const statusOrder: Record<ProjectStatus, number> = {

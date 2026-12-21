@@ -1,12 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { X, Scale } from "lucide-react";
 import { useStore } from "@/store/useStore";
-import {
-  projects as staticProjects,
-  formatPrice,
-  mapSupabaseToProject,
-  type Project,
-} from "@/data/projects";
+import { formatPrice, mapSupabaseToProject, type Project } from "@/data/projects";
 import { formatLocationCity } from "@/lib/country-codes";
 import { supabase } from "@/integrations/supabase/client";
 import { withRetry } from "@/lib/supabase-retry";
@@ -35,7 +30,9 @@ export const Route = createFileRoute("/compare")({
     );
 
     const allProjects: Project[] =
-      data && data.length > 0 ? data.map(mapSupabaseToProject) : [...staticProjects];
+      data && data.length > 0
+        ? data.map(mapSupabaseToProject)
+        : [...(await import("@/data/projects-static")).projects];
     return { allProjects };
   },
   component: ComparePage,

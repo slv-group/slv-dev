@@ -191,6 +191,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // Project photos are served from Supabase Storage: open the connection early so the
+      // first photo (usually the page's largest element) starts downloading sooner.
+      { rel: "preconnect", href: "https://zjvnxolsmfkurrwissru.supabase.co" },
+      { rel: "dns-prefetch", href: "https://zjvnxolsmfkurrwissru.supabase.co" },
       {
         // Only Poppins is used by the site (see --font-sans / --font-display in styles.css).
         rel: "stylesheet",

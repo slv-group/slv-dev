@@ -5,7 +5,7 @@
  * - Pulls published projects from Supabase, with <lastmod> from `updated_at`
  *   and the cover image as an image-sitemap entry.
  * - Uses the same canonical slugs as the website (Amaravati spelling, etc.).
- * - If Supabase can't be reached, falls back to the slugs in src/data/projects.ts.
+ * - If Supabase can't be reached, falls back to the slugs in src/data/projects-static.ts.
  *   It never overwrites the sitemap with an empty project list.
  *
  * Run manually: node scripts/generate-sitemap.cjs
@@ -153,7 +153,7 @@ async function fetchDbProjects() {
 }
 
 function staticProjectSlugs() {
-  const src = fs.readFileSync(path.join(ROOT, "src", "data", "projects.ts"), "utf8");
+  const src = fs.readFileSync(path.join(ROOT, "src", "data", "projects-static.ts"), "utf8");
   return Array.from(src.matchAll(/\bslug:\s*"([^"]+)"/g), (m) => ({ slug: m[1] }));
 }
 
@@ -184,7 +184,7 @@ async function generate() {
   }
   if (rows.length === 0) {
     rows = staticProjectSlugs();
-    source = "src/data/projects.ts";
+    source = "src/data/projects-static.ts";
   }
   if (rows.length === 0) {
     console.warn("[sitemap] No projects found — keeping the existing sitemap.xml unchanged.");
