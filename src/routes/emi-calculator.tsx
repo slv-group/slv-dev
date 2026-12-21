@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { IndianRupee, Percent, CalendarClock } from "lucide-react";
 import { formatCurrency } from "@/data/projects";
 
@@ -51,6 +51,8 @@ function NeuSlider({
   step,
   onChange,
   format,
+  inputLimits,
+  decimals = 0,
 }: {
   label: string;
   icon: typeof Percent;
@@ -60,15 +62,68 @@ function NeuSlider({
   step: number;
   onChange: (v: number) => void;
   format: (v: number) => string;
+  /** Range a visitor may type (can be wider than the slider's range). */
+  inputLimits: { min: number; max: number };
+  /** Decimal places allowed when typing (0 = whole numbers). */
+  decimals?: number;
 }) {
-  const pct = ((value - min) / (max - min)) * 100;
+  // The slider bar shows typed values beyond its range as empty / full.
+  const pct = Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100));
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (editing) inputRef.current?.select();
+  }, [editing]);
+
+  const startEditing = () => {
+    setDraft(String(value));
+    setEditing(true);
+  };
+  const commit = () => {
+    const cleaned = draft.replace(/[^0-9.]/g, "");
+    const n = Number(cleaned);
+    if (cleaned !== "" && Number.isFinite(n)) {
+      const factor = 10 ** decimals;
+      const rounded = Math.round(n * factor) / factor;
+      onChange(Math.min(inputLimits.max, Math.max(inputLimits.min, rounded)));
+    }
+    setEditing(false);
+  };
+
   return (
     <div className="rounded-3xl bg-background p-6 neu">
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
           <Icon className="h-4 w-4 text-gold" /> {label}
         </span>
-        <span className="font-display text-xl font-bold text-foreground">{format(value)}</span>
+        {editing ? (
+          <input
+            ref={inputRef}
+            type="text"
+            inputMode={decimals > 0 ? "decimal" : "numeric"}
+            aria-label={`Enter ${label.toLowerCase()}`}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onBlur={commit}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") commit();
+              if (e.key === "Escape") setEditing(false);
+            }}
+            className="w-40 rounded-lg bg-transparent text-right font-display text-xl font-bold text-foreground outline-none ring-1 ring-gold/60 px-2"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={startEditing}
+            aria-label={`${label}: ${format(value)}. Tap to type your own value`}
+            title="Tap to type your own value"
+            className="cursor-text font-display text-xl font-bold text-foreground"
+          >
+            {format(value)}
+          </button>
+        )}
       </div>
       <div className="relative mt-5 h-3 rounded-full neu-pressed">
         <div
@@ -162,6 +217,7 @@ function EMICalculator() {
               step={500000}
               onChange={setAmount}
               format={formatCurrency}
+              inputLimits={{ min: 100000, max: 1000000000 }}
             />
             <NeuSlider
               label="Interest Rate"
@@ -171,7 +227,9 @@ function EMICalculator() {
               max={15}
               step={0.1}
               onChange={setRate}
-              format={(v) => `${v.toFixed(1)}%`}
+              format={(v) => `${Number(v.toFixed(2))}%`}
+              inputLimits={{ min: 1, max: 30 }}
+              decimals={2}
             />
             <NeuSlider
               label="Loan Tenure"
@@ -181,7 +239,8 @@ function EMICalculator() {
               max={30}
               step={1}
               onChange={setYears}
-              format={(v) => `${v} Years`}
+              format={(v) => `${v} ${v === 1 ? "Year" : "Years"}`}
+              inputLimits={{ min: 1, max: 40 }}
             />
           </div>
 
