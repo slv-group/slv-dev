@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { X, Scale, ArrowRight } from "lucide-react";
 import { useStore } from "@/store/useStore";
-import { projects as staticProjects, mapSupabaseToProject, type Project } from "@/data/projects";
+import { mapSupabaseToProject, type Project } from "@/data/projects";
 import { supabase } from "@/integrations/supabase/client";
 
 export function ComparisonBar() {

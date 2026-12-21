@@ -122,7 +122,7 @@ export const Route = createFileRoute("/launch")({
   component: LaunchPage,
 });
 
-export type LaunchScene =
+type LaunchScene =
   "idle" | "countdown" | "curtain" | "launch" | "trust" | "walkthrough" | "contact";
 
 type Timing = ReturnType<typeof buildTiming>;
@@ -406,7 +406,7 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t 
 
 /* ════════════════════════════════════════════════════════════════════════ */
 
-export function LaunchPage() {
+function LaunchPage() {
   const [scene, setScene] = useState<LaunchScene>("idle");
   const [countNum, setCountNum] = useState(3);
   const [walkIdx, setWalkIdx] = useState(0);

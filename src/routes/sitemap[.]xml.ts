@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { projects as staticProjects, canonicalProjectSlug } from "@/data/projects";
+import { canonicalProjectSlug } from "@/data/projects";
+import { projects as staticProjects } from "@/data/projects-static";
 import { supabase } from "@/integrations/supabase/client";
 import { LOCATION_PAGES } from "@/data/locations";
 

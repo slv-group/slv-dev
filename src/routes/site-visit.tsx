@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { withRetry } from "@/lib/supabase-retry";
-import { mapSupabaseToProject, projects as staticProjects } from "@/data/projects";
+import { mapSupabaseToProject } from "@/data/projects";
 import { PropertyCard } from "@/components/PropertyCard";
 import { MapPin, ArrowRight } from "lucide-react";
 import { SiteVisitModal } from "@/components/SiteVisitModal";
@@ -53,7 +53,9 @@ export const Route = createFileRoute("/site-visit")({
     );
 
     const allProjects =
-      data && data.length > 0 ? data.map(mapSupabaseToProject) : [...staticProjects];
+      data && data.length > 0
+        ? data.map(mapSupabaseToProject)
+        : [...(await import("@/data/projects-static")).projects];
 
     // Filter to only ongoing projects for this page
     const ongoingProjects = allProjects.filter(

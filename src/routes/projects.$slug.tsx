@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import {
   formatPrice,
-  projects as staticProjects,
   type Project,
   formatFloorPlanArea,
   mapSupabaseToProject,
@@ -75,7 +74,9 @@ export const Route = createFileRoute("/projects/$slug")({
       project = mapSupabaseToProject(data);
     } else {
       // Built-in data only for projects that genuinely aren't in the database
-      project = staticProjects.find((p) => slugVariants.has(p.slug));
+      project = (await import("@/data/projects-static")).projects.find((p) =>
+        slugVariants.has(p.slug),
+      );
     }
 
     if (!project) throw notFound();
@@ -99,7 +100,7 @@ export const Route = createFileRoute("/projects/$slug")({
     if (moreData && moreData.length > 0) {
       candidates = moreData.map(mapSupabaseToProject);
     } else {
-      candidates = staticProjects;
+      candidates = (await import("@/data/projects-static")).projects;
     }
 
     const moreProjects = getRecommendedProjects(project, candidates, 3);
@@ -131,8 +132,17 @@ export const Route = createFileRoute("/projects/$slug")({
     // Keep titles under ~60 characters so Google shows them in full:
     // "SLV Amaravati Grand-3 | 3 & 4 BHK Apartment in Gunadala, Vijayawada" (+ brand only if it fits)
     const shortPlace = p ? (p.location || p.city || "").split(",")[0].trim() : "";
+    // Completed projects say so in the search title: buyers looking for ready homes or resale
+    // can tell at a glance, and it separates e.g. Grand-1/-2 (completed) from Grand-3 (ongoing).
+    const doneWord = p?.status === "Completed" ? "Completed" : "";
     const titleOptions = p
       ? [
+          ...(doneWord
+            ? [
+                `${p.name} | ${[doneWord, kind, place && `in ${place}`].filter(Boolean).join(" ")}`,
+                `${p.name} | ${[doneWord, kind, shortPlace && `in ${shortPlace}`].filter(Boolean).join(" ")}`,
+              ]
+            : []),
           `${p.name} | ${[kind, place && `in ${place}`].filter(Boolean).join(" ")} — SLV Group`,
           `${p.name} | ${[kind, place && `in ${place}`].filter(Boolean).join(" ")}`,
           `${p.name} | ${[kind, shortPlace && `in ${shortPlace}`].filter(Boolean).join(" ")}`,
