@@ -19,13 +19,28 @@ export const PROJECT_SEO: Record<string, ProjectSeo> = {
   "slv-amaravati-grand-3": {
     title: "SLV Amaravathi Grand III (Grand 3) | 3 & 4 BHK, Gunadala",
     description:
-      "SLV Amaravathi Grand III (Grand 3): 3 & 4 BHK flats, 2,325–3,250 sq ft, in Gunadala, Vijayawada. AP RERA P06170014272. Pool & clubhouse. Book a site visit.",
+      "SLV Amaravathi Grand III (Grand 3), Gunadala, Vijayawada: 3 & 4 BHK flats, 2,325–3,250 sq ft, near Gunadala Centre. AP RERA P06170014272. Book a visit.",
     alternateNames: [
       "SLV Amaravathi Grand III",
       "SLV Amaravathi Grand 3",
       "SLV Amaravati Grand III",
       "SLV Grand 3 Vijayawada",
     ],
+  },
+  "slv-amaravati-pride": {
+    title: "SLV Amaravati Pride | 2 & 3 BHK Apartments, Mangalagiri",
+    description:
+      "SLV Amaravati Pride, Mangalagiri: 2 & 3 BHK gated apartments, 1,180–1,860 sq ft, at the gateway to Amaravati. See photos, floor plans and amenities.",
+  },
+  "slv-amaravati-grand-1": {
+    title: "SLV Amaravathi Grand I | Completed 2 & 3 BHK, Vijayawada",
+    description:
+      "SLV Amaravathi Grand I: a completed SLV community of 2 & 3 BHK flats, 1,240–2,050 sq ft, in Vijayawada. For the ongoing project, see SLV Amaravathi Grand III.",
+  },
+  "slv-amaravati-grand-2": {
+    title: "SLV Amaravathi Grand II | Completed 3 & 4 BHK, Gunadala",
+    description:
+      "SLV Amaravathi Grand II: a completed SLV community of 3 & 4 BHK flats, 2,032–3,320 sq ft, in Gunadala, Vijayawada. For the ongoing project, see Grand III.",
   },
   "slv-green-grandeur": {
     title: "SLV Green Grandeur | Triplex Villas, Nidamanuru, Vijayawada",
@@ -36,14 +51,14 @@ export const PROJECT_SEO: Record<string, ProjectSeo> = {
   "slv-green-meadows": {
     title: "SLV Green Meadows | Gated Villas, Ramavarappadu, Vijayawada",
     description:
-      "SLV Green Meadows: duplex villas in a gated community at Ramavarappadu, Vijayawada, near NH-16. Clubhouse, pool, gym & sports courts. See photos & book a visit.",
+      "SLV Green Meadows, Ramavarappadu, Vijayawada: gated duplex villas near NH-16 with clubhouse & pool. See photos, floor plans and villa price on request.",
     alternateNames: ["SLV Green Meadows Villas", "SLV Meadows Vijayawada"],
     seeAlso: { slug: "slv-laila-green-meadows", label: "SLV Laila Green Meadows (Kesarapalli)" },
   },
   "slv-laila-green-meadows": {
     title: "SLV Laila Green Meadows | Completed Homes in Kesarapalli",
     description:
-      "SLV Laila Green Meadows: 182 completed homes in Kesarapalli, Vijayawada, near the airport. Not to be confused with SLV Green Meadows villas in Ramavarappadu.",
+      "SLV Laila Green Meadows: photos and details of 182 completed homes in Kesarapalli, Vijayawada, near the airport. Not SLV Green Meadows (Ramavarappadu).",
     seeAlso: { slug: "slv-green-meadows", label: "SLV Green Meadows villas (Ramavarappadu)" },
   },
   "slv-cbn-nagar": {

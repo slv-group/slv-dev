@@ -88,9 +88,9 @@ export const LOCATION_PAGES: LocationPage[] = [
   {
     slug: "gannavaram",
     name: "Gannavaram",
-    title: "Villa Plots & Apartments in Gannavaram | SLV Group",
+    title: "Plots & Villas near Gannavaram Airport | SLV Group",
     description:
-      "SLV Group villa plots and apartments in Gannavaram, Kesarapalli, Vedurupavuluru and Purushothapatnam — near Vijayawada International Airport.",
+      "SLV Group open plots, villa plots and homes in Gannavaram, Purushothapatnam and Kesarapalli, near Vijayawada International Airport. Book a free site visit.",
     h1: "Villa Plots & Apartments in Gannavaram",
     intro: [
       "Gannavaram sits on the national highway near Vijayawada International Airport. SLV Group's layouts and apartments here include SLV Green Horizon, SLV Green Horizon-2, SLV Anjani Heights and the Laila communities in Kesarapalli.",
@@ -145,9 +145,9 @@ export const COLLECTION_PAGES: LocationPage[] = [
     kind: "collection",
     name: "Villas in Vijayawada",
     linkLabel: "Villas in Vijayawada",
-    title: "Villas in Vijayawada — Duplex & Triplex | SLV Group",
+    title: "Luxury Duplex & Triplex Villas in Vijayawada | SLV Group",
     description:
-      "Duplex and triplex villas in Vijayawada by SLV Group: SLV Green Grandeur in Nidamanuru and SLV Green Meadows in Ramavarappadu. Book a free site visit.",
+      "Luxury duplex and triplex villas for sale in gated communities in Vijayawada: SLV Green Grandeur, Nidamanuru and SLV Green Meadows, Ramavarappadu.",
     h1: "Villas in Vijayawada",
     intro: [
       "SLV Group builds independent villa communities on the eastern side of Vijayawada. SLV Green Grandeur in Nidamanuru offers triplex (G+2) villas, and SLV Green Meadows in Ramavarappadu offers duplex villas, both close to the Inner Ring Road and the national highway.",
@@ -175,9 +175,9 @@ export const COLLECTION_PAGES: LocationPage[] = [
     kind: "collection",
     name: "Plots in Vijayawada",
     linkLabel: "Plots in Vijayawada",
-    title: "Villa Plots for Sale in Vijayawada & Gannavaram | SLV",
+    title: "Open Plots & Villa Plots in Vijayawada, Gannavaram | SLV",
     description:
-      "Approved villa plots in Vijayawada and Gannavaram by SLV Group: SLV Green Lands, SLV Green Horizon, Green Horizon-2 and SLV CBN Nagar. Visit the site today.",
+      "Approved open plots and villa plots for sale in Vijayawada and Gannavaram: SLV CBN Nagar, SLV Green Lands and SLV Green Horizon. Book a free site visit.",
     h1: "Villa Plots in Vijayawada & Gannavaram",
     intro: [
       "SLV Group's plotted layouts are spread across Ramavarappadu, Guntupalli and the Gannavaram corridor near Vijayawada International Airport. They suit buyers who want to build their own home or hold land in a growing part of the city.",
@@ -205,9 +205,9 @@ export const COLLECTION_PAGES: LocationPage[] = [
     kind: "collection",
     name: "Luxury Apartments in Vijayawada",
     linkLabel: "3 & 4 BHK Apartments",
-    title: "3 & 4 BHK Luxury Apartments in Vijayawada | SLV Group",
+    title: "3 & 4 BHK Flats in Gated Communities, Vijayawada | SLV",
     description:
-      "Spacious 3 & 4 BHK luxury apartments in Vijayawada by SLV Group: SLV Elite Spaces in Bhavanipuram and SLV Amaravati Grand in Gunadala. Book a site visit.",
+      "Spacious 3 & 4 BHK flats in gated communities in Vijayawada: SLV Elite Spaces, Bhavanipuram and SLV Amaravathi Grand III, Gunadala. Book a site visit.",
     h1: "3 & 4 BHK Luxury Apartments in Vijayawada",
     intro: [
       "For families who want more space, SLV Group builds large-format 3 and 4 BHK apartments in established parts of Vijayawada. SLV Elite Spaces is in Bhavanipuram, and the SLV Amaravati Grand series is in Gunadala on the Inner Ring Road.",
