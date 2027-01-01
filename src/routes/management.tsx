@@ -27,17 +27,17 @@ export const Route = createFileRoute("/management")({
   head: () => ({
     meta: [
       {
-        title: "Leadership & Management — SLV Group",
+        title: "SLV Group Chairman & MD Penmetsa Srinivasa Raju | Management",
       },
       {
         name: "description",
         content:
-          "Discover the leadership vision, management philosophy, and key executives behind SLV Group's real estate developments in Andhra Pradesh.",
+          "Meet SLV Group’s Chairman & Managing Director Penmetsa Srinivasa Raju and the team behind SLV’s homes, villas and plots in Vijayawada since 2007.",
       },
       { property: "og:site_name", content: "SLV Group" },
       {
         property: "og:title",
-        content: "Leadership & Management — SLV Group",
+        content: "SLV Group Chairman & MD Penmetsa Srinivasa Raju | Management",
       },
       {
         property: "og:description",
@@ -50,7 +50,10 @@ export const Route = createFileRoute("/management")({
         content: "https://www.slvgroup.co.in/og/management.jpg",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Leadership & Management — SLV Group" },
+      {
+        name: "twitter:title",
+        content: "SLV Group Chairman & MD Penmetsa Srinivasa Raju | Management",
+      },
       {
         name: "twitter:description",
         content:
