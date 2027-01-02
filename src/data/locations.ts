@@ -207,10 +207,10 @@ export const COLLECTION_PAGES: LocationPage[] = [
     linkLabel: "3 & 4 BHK Apartments",
     title: "3 & 4 BHK Flats in Gated Communities, Vijayawada | SLV",
     description:
-      "Spacious 3 & 4 BHK flats in gated communities in Vijayawada: SLV Elite Spaces, Bhavanipuram and SLV Amaravathi Grand III, Gunadala. Book a site visit.",
+      "Spacious 3 & 4 BHK flats in gated communities in Vijayawada: SLV Amaravathi Grand III, Gunadala and SLV Elite Spaces, Bhavanipuram. Book a site visit.",
     h1: "3 & 4 BHK Luxury Apartments in Vijayawada",
     intro: [
-      "For families who want more space, SLV Group builds large-format 3 and 4 BHK apartments in established parts of Vijayawada. SLV Elite Spaces is in Bhavanipuram, and the SLV Amaravati Grand series is in Gunadala on the Inner Ring Road.",
+      "For families who want more space, SLV Group builds large-format 3 and 4 BHK apartments in established parts of Vijayawada. The SLV Amaravati Grand series is in Gunadala on the Inner Ring Road, and SLV Elite Spaces is in Bhavanipuram.",
       "See configurations, flat sizes, floor plans and RERA details on each project page.",
     ],
     match: VIJAYAWADA_REGION,
@@ -218,11 +218,11 @@ export const COLLECTION_PAGES: LocationPage[] = [
     faqs: [
       {
         q: "Which SLV projects have 4 BHK apartments in Vijayawada?",
-        a: "SLV Elite Spaces (Bhavanipuram) and SLV Amaravati Grand-3 (Gunadala) are ongoing with 3 & 4 BHK homes. SLV Amaravati Grand-2 in Gunadala is completed.",
+        a: "SLV Amaravati Grand-3 (Gunadala) and SLV Elite Spaces (Bhavanipuram) are ongoing with 3 & 4 BHK homes. SLV Amaravati Grand-2 in Gunadala is completed.",
       },
       {
         q: "What flat sizes are available?",
-        a: "SLV Elite Spaces offers about 2,450 to 3,960 sq ft, and SLV Amaravati Grand-3 about 2,325 to 3,250 sq ft. See each project page for floor plans.",
+        a: "SLV Amaravati Grand-3 offers about 2,325 to 3,250 sq ft, and SLV Elite Spaces about 2,450 to 3,960 sq ft. See each project page for floor plans.",
       },
       {
         q: "Are these projects RERA registered?",

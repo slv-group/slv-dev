@@ -33,12 +33,6 @@ const FALLBACK_PROJECTS: ProjectOption[] = [
     category: "Apartment",
   },
   {
-    id: "slv-elite-spaces",
-    name: "SLV Elite Spaces",
-    bedrooms: "3 & 4 BHK",
-    category: "Apartment",
-  },
-  {
     id: "slv-amaravati-grand-3",
     name: "SLV Amaravati Grand-3",
     bedrooms: "3 & 4 BHK",
@@ -51,6 +45,12 @@ const FALLBACK_PROJECTS: ProjectOption[] = [
     name: "SLV Green Horizon",
     bedrooms: "Villa Plots",
     category: "Plots",
+  },
+  {
+    id: "slv-elite-spaces",
+    name: "SLV Elite Spaces",
+    bedrooms: "3 & 4 BHK",
+    category: "Apartment",
   },
   {
     id: "slv-greenhorizon-2",

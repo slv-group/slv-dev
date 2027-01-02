@@ -74,7 +74,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "SLV Group's RERA-registered projects",
         paragraphs: [
-          "Every SLV project page shows its AP RERA registration or layout approval number under the project name. For example, SLV Amaravati Grand-3 in Gunadala is registered as P06170014272, SLV Elite Spaces as P06170017145, SLV Green Grandeur as P06160176462 and SLV PNB Elite as P06160146647. You can look up any of these on the AP RERA portal yourself.",
+          "Every SLV project page shows its AP RERA registration or layout approval number under the project name. For example, SLV Amaravati Grand-3 in Gunadala is registered as P06170014272, SLV Green Grandeur as P06160176462, SLV PNB Elite as P06160146647 and SLV Elite Spaces as P06170017145. You can look up any of these on the AP RERA portal yourself.",
           "Completed projects that were delivered before RERA came into force may not have a RERA number; for those, ask for the building and layout approvals instead.",
         ],
       },
