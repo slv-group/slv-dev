@@ -218,7 +218,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "An approved layout protects your money, your loan and your right to build. Here is how to check a plot's approval before you pay anything.",
     published: "2027-01-02",
     updated: "2027-01-02",
-    draft: true,
+    draft: false,
     readMinutes: 5,
     image: "/og/blog.jpg",
     sections: [
@@ -265,7 +265,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Approved plots from SLV Group",
         paragraphs: [
-          "SLV Group's plotted layouts come with their approval details on each project page, so you can verify them yourself before a site visit. See SLV Green Horizon near Gannavaram Airport, SLV CBN Nagar in Ramavarappadu and SLV Green Lands in Guntupalli.",
+          "SLV CBN Nagar in Ramavarappadu shows its layout permit number on its project page, so you can check it yourself. For SLV Green Horizon near Gannavaram Airport and SLV Green Lands in Guntupalli, ask our team for the approval documents and verify them before your site visit.",
         ],
       },
     ],
@@ -284,7 +284,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Every brochure says 'gated community'. Here is what to actually check on a site visit before you choose one in Vijayawada.",
     published: "2027-01-02",
     updated: "2027-01-02",
-    draft: true,
+    draft: false,
     readMinutes: 5,
     image: "/og/blog.jpg",
     sections: [
@@ -367,7 +367,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Both routes end with your own house. Here is how they compare on cost, time, tax, loans and effort, so you can choose the one that suits you.",
     published: "2027-01-02",
     updated: "2027-01-02",
-    draft: true,
+    draft: false,
     readMinutes: 6,
     image: "/og/blog.jpg",
     sections: [
